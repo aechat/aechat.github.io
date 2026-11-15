@@ -109,5 +109,9 @@
   & + :global([class*="addition"]),
   & ~ :global([class*="addition"]) {
     border-radius: 0 !important;
+
+    a {
+      cursor: pointer;
+    }
   }
 }
