@@ -4,7 +4,7 @@ import prettierConfig from "eslint-config-prettier";
 
 import pluginJsxA11y from "eslint-plugin-jsx-a11y";
 
-import pluginImport from "eslint-plugin-import";
+import pluginImportX from "eslint-plugin-import-x";
 
 import pluginPrettier from "eslint-plugin-prettier";
 
@@ -133,7 +133,7 @@ export default [
       "prettier": pluginPrettier,
       "@typescript-eslint": tseslint.plugin,
       "react": pluginReact,
-      "import": pluginImport,
+      "import-x": pluginImportX,
       "perfectionist": perfectionistPlugin,
       "@stylistic": stylistic,
       "unicorn": unicornPlugin,
@@ -159,8 +159,8 @@ export default [
       "@stylistic/operator-linebreak": ["warn", "after"],
       "grouped-accessor-pairs": ["warn", "getBeforeSet"],
       "no-duplicate-imports": "warn",
-      "import/newline-after-import": "warn",
-      "import/order": [
+      "import-x/newline-after-import": "warn",
+      "import-x/order": [
         "warn",
         {
           "groups": [
