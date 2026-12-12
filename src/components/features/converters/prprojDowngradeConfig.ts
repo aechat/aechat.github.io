@@ -14,6 +14,9 @@ export type PrVersionSignature = PrVersionMetadata;
 
 export interface ParsedPrprojInfo {
   buildVersion?: string;
+  detectedMajor?: number;
+  detectedMinor?: number;
+  detectedPatch?: number;
   detectedVersion: number;
   displayVersion: string;
   errorMessage?: string;
@@ -714,18 +717,22 @@ export const inferVersionFromMetadata = (
     }
   }
 
-  if (
-    /<Media\b[^>]*\bVersion="31"/.test(xml) ||
-    /<VideoStream\b[^>]*\bVersion="24"/.test(xml) ||
-    /<Clip\b[^>]*\bVersion="19"/.test(xml)
-  ) {
+  const latestVersionSignatures = [
+    /<Media\b[^>]*\bVersion="31"/,
+    /<VideoStream\b[^>]*\bVersion="24"/,
+    /<Clip\b[^>]*\bVersion="19"/,
+  ];
+
+  if (latestVersionSignatures.some((signature) => signature.test(xml))) {
     return 46;
   }
 
-  if (
-    /<Sequence\b[^>]*\bVersion="12"/.test(xml) ||
-    /<Track\b[^>]*\bVersion="4"/.test(xml)
-  ) {
+  const previousVersionSignatures = [
+    /<Sequence\b[^>]*\bVersion="12"/,
+    /<Track\b[^>]*\bVersion="4"/,
+  ];
+
+  if (previousVersionSignatures.some((signature) => signature.test(xml))) {
     return 45;
   }
 
@@ -752,6 +759,62 @@ export const extractProjectVersion = (xml: string): number | undefined => {
   const genericMatch = /<Project\b[^>]*\bVersion="(\d+)"/i.exec(xml);
 
   return genericMatch ? Number(genericMatch[1]) : undefined;
+};
+
+const resolveDetectedMinor = (
+  buildMatch: RegExpExecArray | undefined,
+  detectedVersion: number
+): number | undefined => {
+  if (buildMatch) {
+    return Number(buildMatch[2]);
+  }
+
+  if ([33, 35, 37].includes(detectedVersion)) {
+    return 1;
+  }
+
+  return detectedVersion === 44 ? 0 : undefined;
+};
+
+const resolveProjectVersionDetails = (
+  detectedVersion: number,
+  buildVersion?: string
+): Pick<
+  ParsedPrprojInfo,
+  "detectedMajor" | "detectedMinor" | "detectedPatch" | "displayVersion" | "yearLabel"
+> => {
+  const known = PR_VERSION_SIGNATURES[detectedVersion];
+
+  const buildMatch = buildVersion
+    ? (/^(\d+)\.(\d+)(?:\.(\d+))?/.exec(buildVersion) ?? undefined)
+    : undefined;
+
+  const detectedMajor = buildMatch ? Number(buildMatch[1]) : known?.major;
+
+  const detectedMinor = resolveDetectedMinor(buildMatch, detectedVersion);
+
+  const detectedPatch = buildMatch?.[3] ? Number(buildMatch[3]) : undefined;
+
+  let displayVersion = known ? known.displayVersion : `${detectedVersion}.X`;
+
+  if (
+    detectedMajor !== undefined &&
+    detectedMinor !== undefined &&
+    known?.internalVersion !== 44
+  ) {
+    displayVersion =
+      detectedMajor === 25 && detectedMinor === 6 && detectedPatch === 0
+        ? "25.6.0"
+        : `${detectedMajor}.${detectedMinor}`;
+  }
+
+  return {
+    detectedMajor,
+    detectedMinor,
+    detectedPatch,
+    displayVersion,
+    yearLabel: known ? known.yearLabel : "Неизвестно",
+  };
 };
 
 export const parsePrprojHeader = (bytes: Uint8Array): ParsedPrprojInfo => {
@@ -803,20 +866,15 @@ export const parsePrprojHeader = (bytes: Uint8Array): ParsedPrprojInfo => {
       ? (inferredVersion as number)
       : headerVersion;
 
-    const known = PR_VERSION_SIGNATURES[detectedVersion];
-
-    const displayVersion = known ? known.displayVersion : `${detectedVersion}.X`;
-
-    const yearLabel = known ? known.yearLabel : "Неизвестно";
+    const versionDetails = resolveProjectVersionDetails(detectedVersion, buildVersion);
 
     return {
       buildVersion,
+      ...versionDetails,
       detectedVersion,
-      displayVersion,
       headerVersion,
       isGzipped,
       isHeaderModified,
-      yearLabel,
     };
   } catch (error) {
     return {

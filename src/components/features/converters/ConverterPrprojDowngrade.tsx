@@ -242,7 +242,6 @@ const PrprojDowngradeConverter: React.FC = () => {
                 {getPremiereAppName(parsedInfo.detectedMajor)} {parsedInfo.displayVersion}{" "}
                 ({parsedInfo.yearLabel})
               </b>
-              {parsedInfo.buildVersion ? ` [${parsedInfo.buildVersion}]` : ""}
               {parsedInfo.isHeaderModified
                 ? ` (заголовок был изменен до v${parsedInfo.headerVersion})`
                 : ""}
