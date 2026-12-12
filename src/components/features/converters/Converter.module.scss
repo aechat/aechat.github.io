@@ -113,5 +113,11 @@
     a {
       cursor: pointer;
     }
+
+    button {
+      @include inline-link-style($color: null, $visited-color: null);
+
+      display: inline;
+    }
   }
 }

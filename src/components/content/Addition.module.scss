@@ -15,14 +15,17 @@
     background-color: $background;
     color: $text;
 
-    a {
-      color: $text;
+    &.addition-#{$name} > div {
+      a,
+      button {
+        color: $text;
 
-      &::before {
-        background-color: $text;
+        &::before {
+          background-color: $text;
+        }
       }
 
-      &:visited {
+      a:visited {
         color: $visited-text;
 
         &::before {
@@ -80,10 +83,6 @@
       a:visited {
         color: $visited-text;
       }
-    }
-
-    &.addition-#{$name} a:visited {
-      color: $visited-text;
     }
   }
 }
