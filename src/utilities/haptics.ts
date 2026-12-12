@@ -1,6 +1,6 @@
-import {type HapticInput, WebHaptics} from "web-haptics";
-
 import {message} from "antd";
+
+import {type HapticInput, WebHaptics} from "web-haptics";
 
 import {isMobileDevice} from "./browserDetection";
 
