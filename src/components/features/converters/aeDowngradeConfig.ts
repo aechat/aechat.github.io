@@ -1,3 +1,5 @@
+// вдохновлено проектом https://github.com/itsAnchorpoint/AEP-Downgrader
+
 import {unzipSync, zipSync} from "fflate";
 
 export type AeMajorVersion = 14 | 15 | 16 | 17 | 18 | 22 | 23 | 24 | 25 | 26 | 27;
