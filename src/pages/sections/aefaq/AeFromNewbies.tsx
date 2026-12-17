@@ -6194,16 +6194,76 @@ h = content(shapeName).content(pathName).size[1];
         tag="вылет, краш, восстановление, не сохранил, автосохранение, autosave"
         title="Я работал над проектом, но ни разу его не сохранял. Программа «вылетела». Можно ли восстановить проект?"
       >
+        <ContentFilter
+          macContent={
+            <>
+              <p>
+                Начиная с <mark className="app">Adobe After Effects</mark>{" "}
+                <mark className="version">27.0</mark> и выше — да, при «вылете» программы,
+                вам предложат загрузить последний автоматически сохранённый файл проекта.
+                Он будет храниться в папке пользователя{" "}
+                <mark className="path">
+                  ~/Documents/Adobe/After Effects 20XX/Auto-Save
+                </mark>{" "}
+                или в том месте, куда вы указали путь в настройках программы.
+              </p>
+            </>
+          }
+          windowsContent={
+            <>
+              <p>
+                Начиная с <mark className="app">Adobe After Effects</mark>{" "}
+                <mark className="version">27.0</mark> и выше — да, при «вылете» программы,
+                вам предложат загрузить последний автоматически сохранённый файл проекта.
+                Он будет храниться в папке пользователя{" "}
+                <mark className="path">
+                  %USERPROFILE%\Documents\Adobe\After Effects 20XX\Auto-Save
+                </mark>{" "}
+                или в том месте, куда вы указали путь в настройках программы.
+              </p>
+            </>
+          }
+        />
+        <Addition type="info">
+          <p>
+            Параметры автосохранения настраиваются в{" "}
+            <mark className="select">«Edit» → «Preferences» → «Project»</mark>.
+          </p>
+        </Addition>
         <p>
-          Нет. <mark className="app">Adobe After Effects</mark> не создаёт автосохранения,
-          если проект изначально не был сохранён. В следующий раз перед началом работы
-          сразу сохраните файл проекта и периодически нажимайте{" "}
-          <mark className="key">Ctrl + S</mark>.
+          Если вы использовали <mark className="app">Adobe After Effects</mark>{" "}
+          <mark className="version">26.5</mark> и ниже — нет, восстановить проект не
+          получится. В ранних версиях прогрммы автосохранения не создаются, если проект
+          изначально не был сохранён. В следующий раз перед началом работы сразу сохраните
+          файл проекта и периодически нажимайте <mark className="key">Ctrl + S</mark>.
         </p>
         <Addition type="info">
           Чтобы не попасть впросак, если файл проекта повредится — заранее{" "}
           <a href="#configure-backup">настройте резервное копирование</a> проектов.
         </Addition>
+        <ContentFilter
+          windowsContent={
+            <>
+              <p>
+                Однако, если вы недавно отправляли проект в очередь рендеринга{" "}
+                <mark className="app">Adobe Media Encoder</mark>, то у вас есть шанс найти
+                его временную копию. Проверьте системную папку{" "}
+                <mark className="path">%TEMP%</mark>: там может лежать директория с
+                названием <mark className="path">НАЗВАНИЕ_ПРОЕКТА.aep_AME</mark>, внутри
+                которой и будет файл проекта. Если вы нашли его и он успешно открывается,
+                сразу же сохраните копию в надёжное место и продолжайте работу.
+              </p>
+              <Addition type="info">
+                Чтобы быстро добраться до папки с временными файлами, воспользуйтесь окном{" "}
+                <mark className="app">«Выполнить»</mark>: нажмите{" "}
+                <mark className="key">Win + R</mark>, введите в поле{" "}
+                <mark className="select">«Открыть»</mark> значение{" "}
+                <mark className="code">%TEMP%</mark> и нажмите{" "}
+                <mark className="key">Enter</mark>.
+              </Addition>
+            </>
+          }
+        />
       </DetailsSummary>
       <DetailsSummary
         anchor="ae-vs-premiere"
