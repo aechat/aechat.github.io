@@ -879,7 +879,7 @@ const AepDowngradeConverter: React.FC = () => {
                             <mark className="select">«Animation Options»</mark>{" "}
                             <a href="https://helpx.adobe.com/after-effects/desktop/work-with-3d-composition/animate-embedded-3d-model/embedded-3d-model-animations.html">
                               появились
-                            </a>
+                            </a>{" "}
                             в <mark className="version">24.5 (2024)</mark>. В{" "}
                             <mark className="version">24.4 (2024)</mark> и ниже они не
                             поддерживаются и будут проигнорированы.
@@ -1102,7 +1102,7 @@ const AepDowngradeConverter: React.FC = () => {
                             и светах.
                           </li>
                           <li>
-                            Аппаратное декодирование <mark className="video">HEVC</mark> в
+                            Аппаратное декодирование <mark className="video">HEVC</mark> в{" "}
                             <mark className="codec-param">10-bit 4:2:2</mark> появилось в{" "}
                             <mark className="version">22.0 (2022)</mark> — в более ранних
                             версиях такие файлы могут тормозить или сыпать артефактами.
